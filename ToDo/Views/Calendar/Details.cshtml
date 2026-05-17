@@ -1,0 +1,57 @@
+﻿@model ToDo.Models.CalendarTask
+
+@{
+    ViewData["Title"] = "Task Details";
+}
+
+<link rel="stylesheet" href="~/css/auth.css" />
+
+<h2>
+    <div style="text-align: center;">
+        Date <br />
+        @Model.DueDate.ToShortDateString()
+    </div>
+           
+</h2>
+
+<div class="auth-wrapper">
+
+    <div class="auth-card">
+
+        <h2 class="auth-title">Task Details</h2>
+
+        <div class="field">
+            <label>Title</label>
+            <input value="@Model.Title" class="form-control" readonly />
+        </div>
+
+        <div class="field mt-3">
+            <label>Description</label>
+            <textarea class="form-control" rows="5" readonly>@Model.Description</textarea>
+        </div>
+
+        <div class="details-buttons">
+
+            <a class="edit-btn"
+               asp-controller="Calendar"
+               asp-action="Edit"
+               asp-route-id="@Model.Id">
+                Edit
+            </a>
+
+            <a class="delete-btn"
+               asp-controller="Calendar"
+               asp-action="Delete"
+               asp-route-id="@Model.Id">
+                Delete
+            </a>
+
+        </div>
+
+        <a asp-action="Index" class="back-btn">
+            Back
+        </a>
+
+    </div>
+
+</div>

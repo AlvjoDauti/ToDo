@@ -1,0 +1,75 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using ToDo.Models
+@inject SignInManager<AppUser> SignInManager
+@inject UserManager<AppUser> UserManager
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="dashboard">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>Welcome @(UserManager.GetUserAsync(User).Result?.Name)! 👋</h1>
+        <p>Manage your productivity in a clean and modern workspace.</p>
+    </div>
+    
+        <!-- MODE CARDS -->
+        <div class="mode-container">
+
+            <a asp-controller="Project" asp-action="Create" class="card mode-card board-card">
+                <div class="overlay"></div>
+
+                <div class="content">
+                    <h2>📋 List Board</h2>
+                    <p>Organize tasks in To Do / Progress / Done</p>
+                    <button>Open Board</button>
+                </div>
+            </a>
+
+            <a asp-controller="Calendar"  asp-action="Index" class="card mode-card calendar-card">
+                <div class="overlay"></div>
+
+                <div class="content">
+                    <h2>📅 Calendar</h2>
+                    <p>Plan your week day by day</p>
+                    <button>Open Calendar</button>
+                </div>
+            </a>
+    
+  
+
+        <a asp-controller="Project" asp-action="LastProject" class="card mode-card calendar-card">
+
+            <div class="overlay"></div>
+
+            <div class="content">
+                <h3>📁  Last Projects  </h3>
+                <p>Continue working on your latest board.</p>
+
+                <button>Continue</button>
+            </div>
+
+
+        </a>
+
+        <!-- LAST PROJECT -->
+            <a asp-controller="Project"  asp-action="Index" class="card mode-card calendar-card">
+
+           <div class="overlay"></div>
+
+            <div class="content">
+                <h3>📁 Projects  History</h3>
+                <p>History of all your boards.</p>
+
+
+                <button>Continue</button>
+            </div>
+
+       
+    </a>
+  
+    </div>
+</div>
+

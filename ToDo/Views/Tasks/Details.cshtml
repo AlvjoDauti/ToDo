@@ -1,0 +1,39 @@
+﻿@model ToDo.Models.TasksItem
+
+@{
+    ViewData["Title"] = "Task Details";
+}
+
+<link rel="stylesheet" href="~/css/auth.css" />
+
+<div class="auth-wrapper">
+
+    <div class="auth-card">
+
+        <h2 class="auth-title">Task Details</h2>
+
+        <div class="field">
+            <label>Title</label>
+            <input value="@Model.Title" class="form-control" readonly />
+        </div>
+
+        <div class="field mt-3">
+            <label>Description</label>
+            <textarea class="form-control" rows="5" readonly>@Model.Description</textarea>
+        </div>
+
+        <div class="field mt-3">
+            <label>Due Date</label>
+            <input value="@Model.DueDate.ToShortDateString()"
+                   class="form-control"
+                   readonly />
+        </div>
+
+        <a asp-action="Index" asp-route-projectId="@ViewBag.ProjectId"
+             class="btn-primary w-100 mt-4 text-center d-block">
+            Back
+        </a>
+
+    </div>
+
+</div>

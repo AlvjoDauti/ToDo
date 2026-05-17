@@ -1,0 +1,62 @@
+﻿@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Log in";
+}
+
+@* <link rel="stylesheet" href="~/css/auth.css" />
+ *@
+<div class="auth-wrapper">
+
+    <div class="auth-card">
+
+        <h2 class="auth-title">Log In</h2>
+
+        <form id="account" method="post">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <!-- EMAIL -->
+            <div class="field">
+                <label asp-for="Input.Email"></label>
+                <input asp-for="Input.Email" class="form-control" placeholder="Email" />
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="field">
+                <label asp-for="Input.Password"></label>
+                <input asp-for="Input.Password" class="form-control" placeholder="Password" />
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+
+            <!-- REMEMBER ME -->
+            <div class="field">
+                <label class="d-flex align-items-center gap-2">
+                    <input asp-for="Input.RememberMe" type="checkbox" />
+                    Remember me
+                </label>
+            </div>
+
+            <!-- BUTTON -->
+            <button type="submit" class="btn-primary w-100">
+                Log In
+            </button>
+
+            <!-- LINKS -->
+            <div class="d-flex flex-column text-center gap-2">
+                <a asp-page="./ForgotPassword" class="nav-link">Forgot password?</a>
+                <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl" class="nav-link">
+                    Create new account
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

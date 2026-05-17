@@ -1,0 +1,39 @@
+﻿@model ToDo.Models.TasksItem
+
+@{
+    ViewData["Title"] = "Edit Task";
+}
+
+<link rel="stylesheet" href="~/css/site.css" />
+
+<div class="auth-wrapper">
+
+    <div class="auth-card">
+
+        <h2 class="auth-title">Edit Task</h2>
+
+        <form asp-controller="Tasks" asp-action="Edit" method="post" >
+
+            <input type="hidden" asp-for="TasksId" />
+            <input type="hidden" asp-for="ProjectId" />
+
+            <div class="field">
+                <label asp-for="Title"></label>
+                <input asp-for="Title" class="form-control" />
+            </div>
+
+            <div class="field">
+                <label asp-for="Description"></label>
+                <textarea asp-for="Description" class="form-control"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary w-100">
+                Save
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+

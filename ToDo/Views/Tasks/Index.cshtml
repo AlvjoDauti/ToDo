@@ -1,0 +1,206 @@
+﻿@model List<ToDo.Models.TasksItem>
+@using ToDo.Enum
+
+@{
+    var todo = Model.Where(x => x.Status == Status.ToDo).ToList();
+    var progress = Model.Where(x => x.Status == Status.InProgress).ToList();
+    var done = Model.Where(x => x.Status == Status.Done).ToList();
+}
+<link rel="stylesheet" href="~/css/Task.css" />
+
+<div class="board">
+
+    <div class="column"
+         data-status="ToDo"
+         ondragover="allowDrop(event)"
+         ondrop="drop(event)">
+
+        <div class="column-header">
+            <h3>To Do</h3>
+
+            <a class="btn-add"
+               asp-controller="Tasks"
+               asp-action="Create"
+               asp-route-projectId="@ViewBag.ProjectId">
+                
+                + New Task
+            </a>
+        </div>
+
+        @foreach (var item in todo)
+        {
+            <div class="task"
+                 draggable="true"
+                 data-id="@item.TasksId">
+
+                <h4>@item.Title</h4>
+
+                <p>
+                    @(item.Description?.Length > 50 ? item.Description.Substring(0, 50) + "..."
+                        : item.Description)
+                </p>
+                <a class="btn btn-primary btn-sm"
+                   asp-controller="Tasks"
+                   asp-action="Edit"
+                   asp-route-id="@item.TasksId"
+                   asp-route-projectId="@ViewBag.ProjectId">
+                    Edit
+                </a>
+                <a class="btn btn-primary btn-sm"
+                   asp-controller="Tasks"
+                   asp-action="Details"
+                   asp-route-id="@item.TasksId">
+                  Detail
+                </a>
+                <a class="btn btn-danger btn-sm"
+                   asp-controller="Tasks"
+                   asp-action="Delete"
+                   asp-route-id="@item.TasksId">
+                    Delete
+                </a>
+            </div>
+        }
+
+    </div>
+
+    <div class="column"
+         data-status="InProgress"
+         ondragover="allowDrop(event)"
+         ondrop="drop(event)">
+
+        <div class="column-header">
+            <h3>In Progress</h3>
+        </div>
+
+        @foreach (var item in progress)
+        {
+            <div class="task"
+                 draggable="true"
+                 data-id="@item.TasksId">
+
+                <h4>@item.Title</h4>
+
+                <p>@item.Description</p>
+
+                <a class="btn btn-primary btn-sm"
+                   asp-controller="Tasks"
+                   asp-action="Edit"
+                   asp-route-id="@item.TasksId"
+                   asp-route-projectId="@ViewBag.ProjectId">
+                    Edit
+                </a>
+                <a class="btn btn-primary btn-sm"
+                   asp-controller="Tasks"
+                   asp-action="Details"
+                   asp-route-id="@item.TasksId">
+                    Detail
+                </a>
+                <a class="btn btn-danger btn-sm"
+                   asp-controller="Tasks"
+                   asp-action="Delete"
+                   asp-route-id="@item.TasksId">
+                    Delete
+                </a>
+            </div>
+        }
+
+    </div>
+
+    <div class="column"
+         data-status="Done"
+         ondragover="allowDrop(event)"
+         ondrop="drop(event)">
+
+        <div class="column-header">
+            <h3>Done</h3>
+        </div>
+
+        @foreach (var item in done)
+        {
+            <div class="task"
+                 draggable="true"
+                 data-id="@item.TasksId" >
+                
+                <span style="
+        position:absolute;
+        top:10px;
+        right:12px;
+        font-size:22px;">
+                    ✅
+                </span>
+                <h4>@item.Title</h4>
+
+                <p>@item.Description</p>
+                <a class="btn btn-primary btn-sm"
+                   asp-controller="Tasks"
+                   asp-action="Details"
+                   asp-route-id="@item.TasksId">
+                    Detail
+                </a>
+                <a class="btn btn-danger btn-sm"
+                   asp-controller="Tasks"
+                   asp-action="Delete"
+                   asp-route-id="@item.TasksId">
+                    Delete
+                </a>
+            </div>
+        }
+
+    </div>
+
+</div>
+
+<script>
+
+    let draggedTask = null;
+
+    document.querySelectorAll(".task").forEach(task => {
+
+        task.addEventListener("dragstart", () => {
+            draggedTask = task;
+        });
+
+    });
+
+    function allowDrop(event) {
+        event.preventDefault();
+    }
+
+    function drop(event) {
+
+        event.preventDefault();
+
+        const column = event.currentTarget;
+
+        column.appendChild(draggedTask);
+
+        const taskId = draggedTask.dataset.id;
+
+        const newStatus = column.dataset.status;
+
+            fetch('/Tasks/UpdateStatus', {
+
+        method: 'POST',
+
+        headers: {
+            'Content-Type': 'application/json'
+        },
+
+        body: JSON.stringify({
+            id: taskId,
+            status: newStatus
+        })
+
+    })
+    .then(response => {
+
+        if(response.ok){
+            location.reload();
+        }
+
+    });
+
+
+    }
+
+</script>

@@ -1,0 +1,91 @@
+﻿@model List<ToDo.Models.CalendarTask>
+@using ToDo.Models
+
+@{
+    ViewData["Title"] = "Calendar";
+
+    var model = Model ?? new List<CalendarTask>();
+
+    int currentMonth = ViewBag.Month ?? DateTime.Now.Month;
+
+    DateTime currentDate = new DateTime(DateTime.Now.Year, currentMonth, 1);
+
+    int daysInMonth = DateTime.DaysInMonth(currentDate.Year, currentMonth);
+
+    string monthName = currentDate.ToString("MMMM yyyy");
+}
+
+<link rel="stylesheet" href="~/css/Calendar.css" />
+
+<div class="calendar-wrapper">
+
+    <div class="calendar-header">
+
+        <a class="month-btn"
+           asp-action="Index"
+           asp-route-month="@(currentMonth == 1 ? 12 : currentMonth - 1)">
+            ◀
+        </a>
+
+        <h1>@monthName</h1>
+
+        <a class="month-btn"
+           asp-action="Index"
+           asp-route-month="@(currentMonth == 12 ? 1 : currentMonth + 1)">
+            ▶
+        </a>
+
+    </div>
+
+    <div class="calendar-grid">
+
+        @for (int day = 1; day <= daysInMonth; day++)
+        {
+            var tasks = model
+            .Where(x =>
+            x.DueDate.Day == day &&
+            x.DueDate.Month == currentMonth &&
+            x.DueDate.Year == DateTime.Now.Year
+            )
+            .ToList();
+
+            if (tasks.Any())
+            {
+                <a class="day-card"
+                   asp-controller="Calendar"
+                   asp-action="Details"
+                   asp-route-id="@tasks.First().Id">
+
+                    <div class="day-number">
+                        @day
+                    </div>
+
+                    @foreach (var task in tasks)
+                    {
+                        <div class="task-item">
+                            @task.Title
+                        </div>
+                    }
+
+                </a>
+            }
+            else
+            {
+                <a class="day-card"
+                   asp-controller="Calendar"
+                   asp-action="Create"
+                   asp-route-date="@(new DateTime(DateTime.Now.Year, currentMonth, day).ToString("yyyy-MM-dd"))">
+
+                    <div class="day-number">
+                        @day
+                    </div>
+
+                    
+
+                </a>
+            }
+        }
+
+    </div>
+
+</div>
